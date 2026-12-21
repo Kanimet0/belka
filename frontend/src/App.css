@@ -758,3 +758,1121 @@
     font-size: 19px;
   }
 }
+
+
+/* =========================================
+   BELKA GAME TABLE
+========================================= */
+
+.game-screen {
+  min-height: 100vh;
+  padding-bottom: 35px;
+  color: #f4f2e9;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(28, 99, 62, 0.16), transparent 55%),
+    #101b17;
+}
+
+.game-header {
+  max-width: 1240px;
+  margin: auto;
+  padding: 22px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.game-brand {
+  border: none;
+  background: transparent;
+  color: #f4f2e9;
+  font-size: 21px;
+  font-weight: 850;
+  letter-spacing: 4px;
+  cursor: pointer;
+}
+
+.game-brand span {
+  color: #83c99b;
+  font-size: 27px;
+  margin-right: 8px;
+}
+
+.game-header-center {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #91a497;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #7dd59b;
+  box-shadow: 0 0 9px rgba(125, 213, 155, 0.7);
+}
+
+.exit-button {
+  padding: 9px 15px;
+  border-radius: 8px;
+  border: 1px solid #3a5143;
+  background: #192921;
+  color: #b8c8bd;
+  cursor: pointer;
+  font-size: 12px;
+  transition: 0.2s;
+}
+
+.exit-button:hover {
+  border-color: #88c99d;
+  color: white;
+}
+
+.game-main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 30px 25px;
+}
+
+.game-information {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 23px;
+}
+
+.game-eyebrow {
+  color: #84c49a;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+
+.game-information h1 {
+  margin: 7px 0 3px;
+  font-size: 29px;
+  letter-spacing: -1px;
+}
+
+.game-information p {
+  color: #91a196;
+  font-size: 12px;
+  margin: 0;
+}
+
+.score-panel {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 12px 22px;
+  background: #192820;
+  border: 1px solid #34493c;
+  border-radius: 12px;
+}
+
+.team-score {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.team-score span {
+  color: #91a697;
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  font-weight: 800;
+}
+
+.team-score strong {
+  font-size: 26px;
+  color: #e8f2e8;
+}
+
+.score-divider {
+  color: #647b6b;
+  font-size: 21px;
+}
+
+.game-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 13px;
+  padding: 0 5px;
+}
+
+.trump-display {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.trump-display > span {
+  color: #879b8d;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.trump-display strong {
+  padding: 7px 12px;
+  background: #203c2b;
+  border: 1px solid #426e4c;
+  border-radius: 7px;
+  color: #b7e5be;
+  font-size: 11px;
+}
+
+.turn-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #9bd3a8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* TABLE SURFACE */
+
+.table-surface {
+  width: 100%;
+  height: 470px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 11px solid #795638;
+  border-radius: 50% / 46%;
+  background:
+    radial-gradient(ellipse at 50% 45%, #328657 0%, #236d45 48%, #164a32 100%);
+  box-shadow:
+    0 0 0 2px #ad8454,
+    0 18px 45px rgba(0, 0, 0, 0.35),
+    inset 0 0 35px rgba(0, 0, 0, 0.23);
+}
+
+.table-inner-border {
+  position: absolute;
+  inset: 14px;
+  z-index: -1;
+  border: 1px solid rgba(225, 245, 221, 0.19);
+  border-radius: 50% / 46%;
+  pointer-events: none;
+}
+
+.table-center-decoration {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: rgba(255, 255, 255, 0.065);
+  pointer-events: none;
+}
+
+.table-center-decoration span:first-child {
+  font-size: 38px;
+  letter-spacing: 9px;
+  font-weight: 900;
+}
+
+.table-center-decoration span:last-child {
+  font-size: 20px;
+  letter-spacing: 12px;
+}
+
+/* PLAYER SEATS */
+
+.player-seat {
+  position: absolute;
+  z-index: 3;
+  min-width: 155px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border: 1px solid rgba(218, 240, 216, 0.22);
+  border-radius: 12px;
+  background: rgba(13, 43, 29, 0.83);
+  color: #f2f5ed;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.13);
+}
+
+.seat-avatar {
+  width: 33px;
+  height: 33px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid #8fc99c;
+  background: #e6e8d9;
+  color: #23563a;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.seat-information {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.seat-information strong {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.seat-information span {
+  color: #a9c4ae;
+  font-size: 8px;
+  letter-spacing: 0.6px;
+}
+
+.seat-top {
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.seat-left {
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.seat-right {
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.seat-bottom {
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.seat-you {
+  border-color: #8bc99c;
+  box-shadow: 0 0 15px rgba(126, 206, 146, 0.16);
+}
+
+.seat-active {
+  background: #285a39;
+  border-color: #a1e0aa;
+}
+
+.turn-indicator {
+  color: #a5e6b1;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.seat-card-count {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 3px;
+  margin-left: 3px;
+  color: #c0d4c2;
+  font-size: 9px;
+}
+
+.tiny-card-stack {
+  display: flex;
+  padding-left: 5px;
+}
+
+.tiny-card-stack span {
+  width: 13px;
+  height: 18px;
+  margin-left: -5px;
+  border: 1px solid #b9d7bd;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    45deg,
+    #315f46,
+    #315f46 2px,
+    #244c37 2px,
+    #244c37 4px
+  );
+}
+
+/* PLAYED CARDS IN THE CENTER */
+
+.trick-area {
+  width: 280px;
+  height: 255px;
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.trick-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(255, 255, 255, 0.18);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.trick-position {
+  position: absolute;
+}
+
+.trick-top {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+}
+
+.trick-left {
+  top: 50%;
+  left: 5px;
+  transform: translateY(-50%) rotate(-8deg);
+}
+
+.trick-right {
+  top: 50%;
+  right: 5px;
+  transform: translateY(-50%) rotate(8deg);
+}
+
+.trick-bottom {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+.empty-card-slot {
+  width: 58px;
+  height: 82px;
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed rgba(235, 249, 233, 0.4);
+  border-radius: 6px;
+  color: rgba(245, 255, 245, 0.65);
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+
+/* PLAYING CARDS */
+
+.playing-card {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 73px;
+  height: 105px;
+  padding: 7px 6px;
+  border: 1px solid #d9d9d0;
+  border-radius: 7px;
+  background: linear-gradient(145deg, #fffefa, #eeeee5);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  font-family: Georgia, "Times New Roman", serif;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.red-card {
+  color: #cc3636;
+}
+
+.black-card {
+  color: #202621;
+}
+
+.card-corner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.card-corner-bottom {
+  align-self: flex-end;
+  transform: rotate(180deg);
+}
+
+.card-center-suit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 37px;
+}
+
+.card-hand:hover:not(:disabled) {
+  transform: translateY(-11px);
+  z-index: 5;
+}
+
+.card-hand.selected-card {
+  transform: translateY(-16px);
+  border: 2px solid #a1e6ac;
+  box-shadow:
+    0 0 0 3px rgba(128, 215, 145, 0.2),
+    0 9px 20px rgba(0, 0, 0, 0.3);
+}
+
+.card-hand:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.card-trick {
+  width: 58px;
+  height: 82px;
+  padding: 5px;
+  border-radius: 5px;
+  box-shadow: 0 5px 13px rgba(0, 0, 0, 0.3);
+  cursor: default;
+  pointer-events: none;
+}
+
+.card-trick .card-corner {
+  font-size: 11px;
+}
+
+.card-trick .card-center-suit {
+  font-size: 29px;
+}
+
+/* YOUR HAND */
+
+.hand-panel {
+  margin-top: 24px;
+  padding: 20px 22px 18px;
+  border: 1px solid #344a3c;
+  border-radius: 13px;
+  background: #18271f;
+}
+
+.hand-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hand-header h2 {
+  margin: 5px 0 0;
+  font-size: 17px;
+}
+
+.hand-count {
+  color: #a9c9ae;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 7px 10px;
+  border: 1px solid #425f49;
+  border-radius: 6px;
+  background: #21382a;
+}
+
+.hand-cards {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 9px;
+  min-height: 137px;
+  padding: 20px 4px 7px;
+}
+
+.hand-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid #304438;
+  padding-top: 15px;
+  margin-top: 8px;
+}
+
+.selection-message {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #a8b9ab;
+  font-size: 11px;
+}
+
+.selection-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #85c99a;
+}
+
+.hand-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reset-demo-button {
+  padding: 10px 13px;
+  color: #a8baad;
+  background: transparent;
+  border: 1px solid #405346;
+  border-radius: 7px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.reset-demo-button:hover {
+  background: #25372b;
+  color: white;
+}
+
+.play-card-button {
+  padding: 11px 17px;
+  background: #89c99b;
+  color: #14281a;
+  border: 1px solid #89c99b;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.play-card-button:hover:not(:disabled) {
+  background: #a7dfb3;
+  transform: translateY(-2px);
+}
+
+.play-card-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.demo-disclaimer {
+  text-align: center;
+  margin-top: 17px;
+  color: #718277;
+  font-size: 9px;
+  letter-spacing: 0.7px;
+}
+
+/* RESPONSIVE TABLE */
+
+@media (max-width: 850px) {
+  .game-main {
+    padding: 25px 17px;
+  }
+
+  .table-surface {
+    height: 440px;
+  }
+
+  .player-seat {
+    min-width: 125px;
+    padding: 7px 9px;
+    gap: 6px;
+  }
+
+  .seat-avatar {
+    width: 28px;
+    height: 28px;
+  }
+
+  .seat-information strong {
+    font-size: 10px;
+  }
+
+  .seat-information span {
+    font-size: 7px;
+  }
+
+  .hand-cards {
+    gap: 6px;
+  }
+
+  .playing-card {
+    width: 65px;
+    height: 95px;
+  }
+}
+
+@media (max-width: 600px) {
+  .game-header {
+    padding: 18px 16px;
+  }
+
+  .game-header-center {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .game-brand {
+    font-size: 18px;
+  }
+
+  .exit-button {
+    font-size: 10px;
+    padding: 8px 10px;
+  }
+
+  .game-information {
+    align-items: flex-start;
+  }
+
+  .game-information h1 {
+    font-size: 25px;
+  }
+
+  .score-panel {
+    gap: 12px;
+    padding: 9px 13px;
+  }
+
+  .team-score strong {
+    font-size: 21px;
+  }
+
+  .team-score span {
+    font-size: 7px;
+  }
+
+  .table-surface {
+    height: 440px;
+    border-width: 7px;
+    border-radius: 30px;
+  }
+
+  .table-inner-border {
+    border-radius: 23px;
+    inset: 9px;
+  }
+
+  .seat-top {
+    top: 12px;
+  }
+
+  .seat-left {
+    left: 7px;
+  }
+
+  .seat-right {
+    right: 7px;
+  }
+
+  .seat-bottom {
+    bottom: 12px;
+  }
+
+  .player-seat {
+    min-width: 0;
+    padding: 6px 7px;
+    gap: 5px;
+  }
+
+  .seat-avatar {
+    width: 25px;
+    height: 25px;
+    font-size: 10px;
+  }
+
+  .seat-information strong {
+    font-size: 9px;
+  }
+
+  .seat-information span {
+    font-size: 6px;
+  }
+
+  .seat-card-count {
+    font-size: 8px;
+  }
+
+  .tiny-card-stack span {
+    width: 10px;
+    height: 14px;
+  }
+
+  .turn-indicator {
+    font-size: 6px;
+  }
+
+  .trick-area {
+    transform: translate(-50%, -50%) scale(0.83);
+  }
+
+  .table-center-decoration span:first-child {
+    font-size: 25px;
+  }
+
+  .table-center-decoration span:last-child {
+    font-size: 15px;
+  }
+
+  .hand-panel {
+    padding: 16px 12px;
+  }
+
+  .hand-cards {
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 20px 7px 15px;
+    gap: 7px;
+    min-height: 126px;
+    scrollbar-width: thin;
+  }
+
+  .playing-card {
+    width: 58px;
+    height: 85px;
+  }
+
+  .card-center-suit {
+    font-size: 29px;
+  }
+
+  .card-corner {
+    font-size: 11px;
+  }
+
+  .card-trick {
+    width: 58px;
+    height: 82px;
+  }
+
+  .hand-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hand-buttons {
+    width: 100%;
+  }
+
+  .reset-demo-button,
+  .play-card-button {
+    flex: 1;
+  }
+
+  .selection-message {
+    min-height: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .game-information {
+    flex-direction: column;
+  }
+
+  .table-surface {
+    height: 400px;
+  }
+
+  .player-seat {
+    transform-origin: center;
+  }
+
+  .seat-left,
+  .seat-right {
+    transform: translateY(-50%) scale(0.9);
+  }
+}
+
+
+/* =========================================
+   BELKA TABLE LAYOUT — REFINED
+========================================= */
+
+/* Keep the complete desktop game inside the viewport */
+
+.game-screen {
+  min-height: 100svh;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.game-header {
+  flex-shrink: 0;
+  padding: 12px 30px;
+}
+
+.game-main {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: clamp(8px, 1.5svh, 18px) 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Compact information above the table */
+
+.game-information {
+  margin-bottom: 8px;
+}
+
+.game-information h1 {
+  font-size: 25px;
+  margin: 4px 0;
+}
+
+.game-status-bar {
+  margin-bottom: 8px;
+}
+
+/* Rounder and narrower table */
+
+.table-surface {
+  width: min(100%, 850px, 68svh);
+  height: auto;
+  aspect-ratio: 1.72 / 1;
+  flex-shrink: 0;
+  margin: 0 auto;
+  border-radius: 50%;
+}
+
+/* Keep players inside the table */
+
+.seat-left {
+  left: 2%;
+}
+
+.seat-right {
+  right: 2%;
+}
+
+/* More compact hand */
+
+.hand-panel {
+  margin-top: 10px;
+  padding: 11px 18px;
+  flex-shrink: 0;
+}
+
+.hand-cards {
+  min-height: 0;
+  padding: 10px 4px 5px;
+  gap: 8px;
+}
+
+.hand-controls {
+  margin-top: 3px;
+  padding-top: 9px;
+}
+
+.demo-disclaimer {
+  margin: 6px 0 0;
+  flex-shrink: 0;
+}
+
+/* Smaller laptop screens */
+
+@media (max-height: 760px) and (min-width: 601px) {
+  .game-header {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .table-surface {
+    width: min(100%, 68svh);
+  }
+
+  .player-seat {
+    min-width: 0;
+    padding: 6px 7px;
+  }
+
+  .seat-avatar {
+    width: 26px;
+    height: 26px;
+  }
+
+  .seat-information strong {
+    font-size: 9px;
+  }
+
+  .trick-area {
+    transform: translate(-50%, -50%) scale(0.83);
+  }
+
+  .hand-panel {
+    padding: 8px 14px;
+  }
+
+  .hand-header h2 {
+    font-size: 14px;
+  }
+}
+
+/* Mobile: allow scrolling when screen space is insufficient */
+
+@media (max-width: 600px) {
+  .game-screen {
+    height: auto;
+    min-height: 100svh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .game-main {
+    flex: initial;
+    padding: 18px 12px;
+    gap: 13px;
+  }
+
+  .table-surface {
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    aspect-ratio: 1.3 / 1;
+  }
+
+  .hand-panel {
+    margin-top: 0;
+  }
+}
+
+
+/* =========================================
+   SVG PLAYING CARD STYLING
+========================================= */
+
+.playing-card {
+  display: block;
+  padding: 0;
+  border: none;
+  background: transparent;
+  line-height: 0;
+  overflow: visible;
+  box-shadow: none;
+  border-radius: 8px;
+}
+
+.playing-card.card-hand {
+  width: clamp(50px, 4.6vw, 65px);
+  height: auto;
+  aspect-ratio: 140 / 200;
+}
+
+.playing-card.card-trick {
+  width: 58px;
+  height: auto;
+  aspect-ratio: 140 / 200;
+  cursor: default;
+  pointer-events: none;
+}
+
+.card-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.27));
+}
+
+.card-hand {
+  transition:
+    transform 180ms ease,
+    filter 180ms ease;
+}
+
+.card-hand:not(:disabled):hover {
+  transform: translateY(-9px) rotate(-1deg);
+  z-index: 5;
+}
+
+.card-hand.selected-card {
+  transform: translateY(-15px);
+  filter: drop-shadow(0 0 7px rgba(133, 220, 153, 0.7));
+  z-index: 6;
+}
+
+.card-hand:focus-visible {
+  outline: 2px solid #a3e2ac;
+  outline-offset: 4px;
+}
+
+.card-hand:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Card flies into the center */
+
+.card-trick {
+  animation: card-arrive 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes card-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.82) rotate(7deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0);
+  }
+}
+
+/* Make the played card stand out slightly */
+
+.trick-position .card-art {
+  filter: drop-shadow(0 6px 7px rgba(0, 0, 0, 0.32));
+}
+
+/* Smooth selection message */
+
+.selection-message {
+  transition: opacity 180ms ease;
+}
+
+/* Respect users who prefer reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .playing-card,
+  .card-trick {
+    animation: none !important;
+    transition: none !important;
+  }
+}

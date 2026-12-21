@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import "./App.css";
+import GameTable from "./components/GameTable";
 
 function generateRoomCode() {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -69,6 +70,15 @@ function App() {
     setJoinOpen(false);
     setMessage("");
   }
+
+  if (screen === "table") {
+  return (
+    <GameTable
+      playerName={playerName.trim() || "You"}
+      onExit={() => setScreen("lobby")}
+    />
+  );
+}
 
   if (screen === "lobby") {
     return (
@@ -141,11 +151,10 @@ function App() {
             </div>
 
             <button
-              className="primary-button disabled-button"
-              disabled
-              title="Multiplayer server integration comes next"
+              className="primary-button"
+              onClick={() => setScreen("table")}
             >
-              Waiting for players
+              Open table preview →
             </button>
 
             <p className="preview-note">
