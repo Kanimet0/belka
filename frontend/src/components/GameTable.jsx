@@ -220,28 +220,40 @@ export default function GameTable({ playerName = "You", onExit }) {
 
         {/* Main table */}
 
-        <section className="table-surface">
+        
+        {/* Table and players */}
 
-          <div className="table-inner-border" />
+        <section className="table-stage">
 
-          <div className="table-center-decoration">
-            <span>BELKA</span>
-            <span>♣ ♥ ♠ ♦</span>
-          </div>
-
-          {/* Other players */}
-
-          {players.map((player) => (
+        {/* Top player */}
+        {players.filter(p => p.position === "top").map(player => (
             <PlayerSeat
-              key={player.position}
-              {...player}
-              active={false}
+            key={player.position}
+            {...player}
+            active={false}
             />
-          ))}
+        ))}
 
-          {/* You */}
+        {/* Left player */}
+        {players.filter(p => p.position === "left").map(player => (
+            <PlayerSeat
+            key={player.position}
+            {...player}
+            active={false}
+            />
+        ))}
 
-          <PlayerSeat
+        {/* Right player */}
+        {players.filter(p => p.position === "right").map(player => (
+            <PlayerSeat
+            key={player.position}
+            {...player}
+            active={false}
+            />
+        ))}
+
+        {/* Your player */}
+        <PlayerSeat
             position="bottom"
             name={playerName}
             initial={playerName.charAt(0).toUpperCase()}
@@ -250,34 +262,45 @@ export default function GameTable({ playerName = "You", onExit }) {
             cardCount={hand.length}
             active={!hasPlayed}
             isYou={true}
-          />
+        />
 
-          {/* Cards in the current trick */}
+        {/* Actual felt table */}
+        <div className="table-surface">
 
-          <div className="trick-area">
+            <div className="table-inner-border" />
+
+            <div className="table-center-decoration">
+            <span>BELKA</span>
+            <span>♣ ♥ ♠ ♦</span>
+            </div>
+
+            {/* Current trick */}
+            <div className="trick-area">
             <div className="trick-label">CURRENT TRICK</div>
 
             {playedCards.map((card) => (
-              <div
+                <div
                 key={card.id}
                 className={`trick-position trick-${card.playedBy}`}
-              >
+                >
                 <PlayingCard
-                  card={card}
-                  variant="trick"
-                  disabled={true}
+                    card={card}
+                    variant="trick"
+                    disabled={true}
                 />
-              </div>
+                </div>
             ))}
 
             {playedCards.length < 4 && (
-              <div className="empty-card-slot">
+                <div className="empty-card-slot">
                 YOUR CARD
-              </div>
+                </div>
             )}
-          </div>
+            </div>
 
+        </div>
         </section>
+
 
         {/* Your hand */}
 
